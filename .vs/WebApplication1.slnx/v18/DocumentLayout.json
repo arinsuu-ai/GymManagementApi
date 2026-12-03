@@ -1,0 +1,698 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\user\\source\\repos\\WebApplication1\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{1139E486-A36B-6B58-4965-3753D45010A4}|WebApplication1\\WebApplication1.csproj|c:\\users\\user\\source\\repos\\webapplication1\\webapplication1\\services\\trainerservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1139E486-A36B-6B58-4965-3753D45010A4}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\services\\trainerservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1139E486-A36B-6B58-4965-3753D45010A4}|WebApplication1\\WebApplication1.csproj|c:\\users\\user\\source\\repos\\webapplication1\\webapplication1\\repositories\\trainerrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1139E486-A36B-6B58-4965-3753D45010A4}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\repositories\\trainerrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1139E486-A36B-6B58-4965-3753D45010A4}|WebApplication1\\WebApplication1.csproj|c:\\users\\user\\source\\repos\\webapplication1\\webapplication1\\models\\trainer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1139E486-A36B-6B58-4965-3753D45010A4}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\models\\trainer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1139E486-A36B-6B58-4965-3753D45010A4}|WebApplication1\\WebApplication1.csproj|c:\\users\\user\\source\\repos\\webapplication1\\webapplication1\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1139E486-A36B-6B58-4965-3753D45010A4}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1139E486-A36B-6B58-4965-3753D45010A4}|WebApplication1\\WebApplication1.csproj|c:\\users\\user\\source\\repos\\webapplication1\\webapplication1\\controllers\\equipmentcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1139E486-A36B-6B58-4965-3753D45010A4}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\controllers\\equipmentcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1139E486-A36B-6B58-4965-3753D45010A4}|WebApplication1\\WebApplication1.csproj|c:\\users\\user\\source\\repos\\webapplication1\\webapplication1\\controllers\\attendancecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1139E486-A36B-6B58-4965-3753D45010A4}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\controllers\\attendancecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1139E486-A36B-6B58-4965-3753D45010A4}|WebApplication1\\WebApplication1.csproj|c:\\users\\user\\source\\repos\\webapplication1\\webapplication1\\services\\equipmentservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1139E486-A36B-6B58-4965-3753D45010A4}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\services\\equipmentservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1139E486-A36B-6B58-4965-3753D45010A4}|WebApplication1\\WebApplication1.csproj|c:\\users\\user\\source\\repos\\webapplication1\\webapplication1\\services\\iequipmentservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1139E486-A36B-6B58-4965-3753D45010A4}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\services\\iequipmentservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1139E486-A36B-6B58-4965-3753D45010A4}|WebApplication1\\WebApplication1.csproj|c:\\users\\user\\source\\repos\\webapplication1\\webapplication1\\repositories\\equipmentrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1139E486-A36B-6B58-4965-3753D45010A4}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\repositories\\equipmentrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1139E486-A36B-6B58-4965-3753D45010A4}|WebApplication1\\WebApplication1.csproj|c:\\users\\user\\source\\repos\\webapplication1\\webapplication1\\repositories\\iequipmentrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1139E486-A36B-6B58-4965-3753D45010A4}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\repositories\\iequipmentrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1139E486-A36B-6B58-4965-3753D45010A4}|WebApplication1\\WebApplication1.csproj|c:\\users\\user\\source\\repos\\webapplication1\\webapplication1\\data\\gymdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1139E486-A36B-6B58-4965-3753D45010A4}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\data\\gymdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1139E486-A36B-6B58-4965-3753D45010A4}|WebApplication1\\WebApplication1.csproj|c:\\users\\user\\source\\repos\\webapplication1\\webapplication1\\models\\equipment.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1139E486-A36B-6B58-4965-3753D45010A4}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\models\\equipment.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1139E486-A36B-6B58-4965-3753D45010A4}|WebApplication1\\WebApplication1.csproj|c:\\users\\user\\source\\repos\\webapplication1\\webapplication1\\models\\equipmentstatus.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1139E486-A36B-6B58-4965-3753D45010A4}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\models\\equipmentstatus.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1139E486-A36B-6B58-4965-3753D45010A4}|WebApplication1\\WebApplication1.csproj|c:\\users\\user\\source\\repos\\webapplication1\\webapplication1\\repositories\\iattendancerepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1139E486-A36B-6B58-4965-3753D45010A4}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\repositories\\iattendancerepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1139E486-A36B-6B58-4965-3753D45010A4}|WebApplication1\\WebApplication1.csproj|c:\\users\\user\\source\\repos\\webapplication1\\webapplication1\\models\\membershipplan.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1139E486-A36B-6B58-4965-3753D45010A4}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\models\\membershipplan.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1139E486-A36B-6B58-4965-3753D45010A4}|WebApplication1\\WebApplication1.csproj|c:\\users\\user\\source\\repos\\webapplication1\\webapplication1\\models\\memberresponse.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1139E486-A36B-6B58-4965-3753D45010A4}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\models\\memberresponse.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1139E486-A36B-6B58-4965-3753D45010A4}|WebApplication1\\WebApplication1.csproj|c:\\users\\user\\source\\repos\\webapplication1\\webapplication1\\models\\memberrequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1139E486-A36B-6B58-4965-3753D45010A4}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\models\\memberrequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1139E486-A36B-6B58-4965-3753D45010A4}|WebApplication1\\WebApplication1.csproj|c:\\users\\user\\source\\repos\\webapplication1\\webapplication1\\models\\member.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1139E486-A36B-6B58-4965-3753D45010A4}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\models\\member.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1139E486-A36B-6B58-4965-3753D45010A4}|WebApplication1\\WebApplication1.csproj|c:\\users\\user\\source\\repos\\webapplication1\\webapplication1\\models\\attendanceresponse.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1139E486-A36B-6B58-4965-3753D45010A4}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\models\\attendanceresponse.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1139E486-A36B-6B58-4965-3753D45010A4}|WebApplication1\\WebApplication1.csproj|c:\\users\\user\\source\\repos\\webapplication1\\webapplication1\\models\\attendance.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1139E486-A36B-6B58-4965-3753D45010A4}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\models\\attendance.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1139E486-A36B-6B58-4965-3753D45010A4}|WebApplication1\\WebApplication1.csproj|c:\\users\\user\\source\\repos\\webapplication1\\webapplication1\\services\\membershipplanservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1139E486-A36B-6B58-4965-3753D45010A4}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\services\\membershipplanservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1139E486-A36B-6B58-4965-3753D45010A4}|WebApplication1\\WebApplication1.csproj|c:\\users\\user\\source\\repos\\webapplication1\\webapplication1\\repositories\\memberrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1139E486-A36B-6B58-4965-3753D45010A4}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\repositories\\memberrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1139E486-A36B-6B58-4965-3753D45010A4}|WebApplication1\\WebApplication1.csproj|c:\\users\\user\\source\\repos\\webapplication1\\webapplication1\\controllers\\trainerscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1139E486-A36B-6B58-4965-3753D45010A4}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\controllers\\trainerscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1139E486-A36B-6B58-4965-3753D45010A4}|WebApplication1\\WebApplication1.csproj|c:\\users\\user\\source\\repos\\webapplication1\\webapplication1\\services\\itrainerservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1139E486-A36B-6B58-4965-3753D45010A4}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\services\\itrainerservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1139E486-A36B-6B58-4965-3753D45010A4}|WebApplication1\\WebApplication1.csproj|c:\\users\\user\\source\\repos\\webapplication1\\webapplication1\\repositories\\itrainerrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1139E486-A36B-6B58-4965-3753D45010A4}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\repositories\\itrainerrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1139E486-A36B-6B58-4965-3753D45010A4}|WebApplication1\\WebApplication1.csproj|c:\\users\\user\\source\\repos\\webapplication1\\webapplication1\\exceptions\\trainerexceptions.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1139E486-A36B-6B58-4965-3753D45010A4}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\exceptions\\trainerexceptions.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1139E486-A36B-6B58-4965-3753D45010A4}|WebApplication1\\WebApplication1.csproj|c:\\users\\user\\source\\repos\\webapplication1\\webapplication1\\dtos\\trainerdtos.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1139E486-A36B-6B58-4965-3753D45010A4}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\dtos\\trainerdtos.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1139E486-A36B-6B58-4965-3753D45010A4}|WebApplication1\\WebApplication1.csproj|c:\\users\\user\\source\\repos\\webapplication1\\webapplication1\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{1139E486-A36B-6B58-4965-3753D45010A4}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1139E486-A36B-6B58-4965-3753D45010A4}|WebApplication1\\WebApplication1.csproj|c:\\users\\user\\source\\repos\\webapplication1\\webapplication1\\controllers\\membershipplanscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1139E486-A36B-6B58-4965-3753D45010A4}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\controllers\\membershipplanscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1139E486-A36B-6B58-4965-3753D45010A4}|WebApplication1\\WebApplication1.csproj|c:\\users\\user\\source\\repos\\webapplication1\\webapplication1\\services\\imembershipplanservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1139E486-A36B-6B58-4965-3753D45010A4}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\services\\imembershipplanservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1139E486-A36B-6B58-4965-3753D45010A4}|WebApplication1\\WebApplication1.csproj|c:\\users\\user\\source\\repos\\webapplication1\\webapplication1\\repositories\\membershipplanrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1139E486-A36B-6B58-4965-3753D45010A4}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\repositories\\membershipplanrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1139E486-A36B-6B58-4965-3753D45010A4}|WebApplication1\\WebApplication1.csproj|c:\\users\\user\\source\\repos\\webapplication1\\webapplication1\\repositories\\imembershipplanrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1139E486-A36B-6B58-4965-3753D45010A4}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\repositories\\imembershipplanrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1139E486-A36B-6B58-4965-3753D45010A4}|WebApplication1\\WebApplication1.csproj|c:\\users\\user\\source\\repos\\webapplication1\\webapplication1\\exceptions\\membershipplanexceptions.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1139E486-A36B-6B58-4965-3753D45010A4}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\exceptions\\membershipplanexceptions.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1139E486-A36B-6B58-4965-3753D45010A4}|WebApplication1\\WebApplication1.csproj|c:\\users\\user\\source\\repos\\webapplication1\\webapplication1\\dtos\\membershipplandtos.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1139E486-A36B-6B58-4965-3753D45010A4}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\dtos\\membershipplandtos.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1139E486-A36B-6B58-4965-3753D45010A4}|WebApplication1\\WebApplication1.csproj|c:\\users\\user\\source\\repos\\webapplication1\\webapplication1\\repositories\\imemberrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1139E486-A36B-6B58-4965-3753D45010A4}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\repositories\\imemberrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1139E486-A36B-6B58-4965-3753D45010A4}|WebApplication1\\WebApplication1.csproj|c:\\users\\user\\source\\repos\\webapplication1\\webapplication1\\services\\memberservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1139E486-A36B-6B58-4965-3753D45010A4}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\services\\memberservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1139E486-A36B-6B58-4965-3753D45010A4}|WebApplication1\\WebApplication1.csproj|c:\\users\\user\\source\\repos\\webapplication1\\webapplication1\\properties\\launchsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{1139E486-A36B-6B58-4965-3753D45010A4}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\properties\\launchsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1139E486-A36B-6B58-4965-3753D45010A4}|WebApplication1\\WebApplication1.csproj|c:\\users\\user\\source\\repos\\webapplication1\\webapplication1\\webapplication1.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{1139E486-A36B-6B58-4965-3753D45010A4}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\webapplication1.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1139E486-A36B-6B58-4965-3753D45010A4}|WebApplication1\\WebApplication1.csproj|c:\\users\\user\\source\\repos\\webapplication1\\webapplication1\\webapplication1.csproj||{04B8AB82-A572-4FEF-95CE-5222444B6B64}|",
+      "RelativeMoniker": "D:0:0:{1139E486-A36B-6B58-4965-3753D45010A4}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\webapplication1.csproj||{04B8AB82-A572-4FEF-95CE-5222444B6B64}|"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 17,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{1c4feeaa-4718-4aa9-859d-94ce25d182ba}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{b1e99781-ab81-11d0-b683-00aa00a3ee26}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:1:0:{d212f56b-c48a-434c-a121-1c5d80b59b9f}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "AttendanceController.cs",
+              "DocumentMoniker": "C:\\Users\\user\\source\\repos\\WebApplication1\\WebApplication1\\Controllers\\AttendanceController.cs",
+              "RelativeDocumentMoniker": "WebApplication1\\Controllers\\AttendanceController.cs",
+              "ToolTip": "C:\\Users\\user\\source\\repos\\WebApplication1\\WebApplication1\\Controllers\\AttendanceController.cs",
+              "RelativeToolTip": "WebApplication1\\Controllers\\AttendanceController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAIAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-03T01:40:27.062Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "EquipmentService.cs",
+              "DocumentMoniker": "C:\\Users\\user\\source\\repos\\WebApplication1\\WebApplication1\\Services\\EquipmentService.cs",
+              "RelativeDocumentMoniker": "WebApplication1\\Services\\EquipmentService.cs",
+              "ToolTip": "C:\\Users\\user\\source\\repos\\WebApplication1\\WebApplication1\\Services\\EquipmentService.cs",
+              "RelativeToolTip": "WebApplication1\\Services\\EquipmentService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-03T01:38:36.625Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "IEquipmentService.cs",
+              "DocumentMoniker": "C:\\Users\\user\\source\\repos\\WebApplication1\\WebApplication1\\Services\\IEquipmentService.cs",
+              "RelativeDocumentMoniker": "WebApplication1\\Services\\IEquipmentService.cs",
+              "ToolTip": "C:\\Users\\user\\source\\repos\\WebApplication1\\WebApplication1\\Services\\IEquipmentService.cs",
+              "RelativeToolTip": "WebApplication1\\Services\\IEquipmentService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-03T01:38:15.577Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "IEquipmentRepository.cs",
+              "DocumentMoniker": "C:\\Users\\user\\source\\repos\\WebApplication1\\WebApplication1\\Repositories\\IEquipmentRepository.cs",
+              "RelativeDocumentMoniker": "WebApplication1\\Repositories\\IEquipmentRepository.cs",
+              "ToolTip": "C:\\Users\\user\\source\\repos\\WebApplication1\\WebApplication1\\Repositories\\IEquipmentRepository.cs",
+              "RelativeToolTip": "WebApplication1\\Repositories\\IEquipmentRepository.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-03T01:37:35.073Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "IAttendanceRepository.cs",
+              "DocumentMoniker": "C:\\Users\\user\\source\\repos\\WebApplication1\\WebApplication1\\Repositories\\IAttendanceRepository.cs",
+              "RelativeDocumentMoniker": "WebApplication1\\Repositories\\IAttendanceRepository.cs",
+              "ToolTip": "C:\\Users\\user\\source\\repos\\WebApplication1\\WebApplication1\\Repositories\\IAttendanceRepository.cs",
+              "RelativeToolTip": "WebApplication1\\Repositories\\IAttendanceRepository.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-03T01:32:48.408Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "MemberResponse.cs",
+              "DocumentMoniker": "C:\\Users\\user\\source\\repos\\WebApplication1\\WebApplication1\\Models\\MemberResponse.cs",
+              "RelativeDocumentMoniker": "WebApplication1\\Models\\MemberResponse.cs",
+              "ToolTip": "C:\\Users\\user\\source\\repos\\WebApplication1\\WebApplication1\\Models\\MemberResponse.cs",
+              "RelativeToolTip": "WebApplication1\\Models\\MemberResponse.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-03T01:29:57.05Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "MemberRequest.cs",
+              "DocumentMoniker": "C:\\Users\\user\\source\\repos\\WebApplication1\\WebApplication1\\Models\\MemberRequest.cs",
+              "RelativeDocumentMoniker": "WebApplication1\\Models\\MemberRequest.cs",
+              "ToolTip": "C:\\Users\\user\\source\\repos\\WebApplication1\\WebApplication1\\Models\\MemberRequest.cs",
+              "RelativeToolTip": "WebApplication1\\Models\\MemberRequest.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABsAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-03T01:29:47.439Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "EquipmentStatus.cs",
+              "DocumentMoniker": "C:\\Users\\user\\source\\repos\\WebApplication1\\WebApplication1\\Models\\EquipmentStatus.cs",
+              "RelativeDocumentMoniker": "WebApplication1\\Models\\EquipmentStatus.cs",
+              "ToolTip": "C:\\Users\\user\\source\\repos\\WebApplication1\\WebApplication1\\Models\\EquipmentStatus.cs",
+              "RelativeToolTip": "WebApplication1\\Models\\EquipmentStatus.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABIAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-03T01:29:36.191Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "Equipment.cs",
+              "DocumentMoniker": "C:\\Users\\user\\source\\repos\\WebApplication1\\WebApplication1\\Models\\Equipment.cs",
+              "RelativeDocumentMoniker": "WebApplication1\\Models\\Equipment.cs",
+              "ToolTip": "C:\\Users\\user\\source\\repos\\WebApplication1\\WebApplication1\\Models\\Equipment.cs",
+              "RelativeToolTip": "WebApplication1\\Models\\Equipment.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-03T01:29:31.923Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "AttendanceResponse.cs",
+              "DocumentMoniker": "C:\\Users\\user\\source\\repos\\WebApplication1\\WebApplication1\\Models\\AttendanceResponse.cs",
+              "RelativeDocumentMoniker": "WebApplication1\\Models\\AttendanceResponse.cs",
+              "ToolTip": "C:\\Users\\user\\source\\repos\\WebApplication1\\WebApplication1\\Models\\AttendanceResponse.cs",
+              "RelativeToolTip": "WebApplication1\\Models\\AttendanceResponse.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-03T01:29:24.147Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "Attendance.cs",
+              "DocumentMoniker": "C:\\Users\\user\\source\\repos\\WebApplication1\\WebApplication1\\Models\\Attendance.cs",
+              "RelativeDocumentMoniker": "WebApplication1\\Models\\Attendance.cs",
+              "ToolTip": "C:\\Users\\user\\source\\repos\\WebApplication1\\WebApplication1\\Models\\Attendance.cs",
+              "RelativeToolTip": "WebApplication1\\Models\\Attendance.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-03T01:28:24.631Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "EquipmentController.cs",
+              "DocumentMoniker": "C:\\Users\\user\\source\\repos\\WebApplication1\\WebApplication1\\Controllers\\EquipmentController.cs",
+              "RelativeDocumentMoniker": "WebApplication1\\Controllers\\EquipmentController.cs",
+              "ToolTip": "C:\\Users\\user\\source\\repos\\WebApplication1\\WebApplication1\\Controllers\\EquipmentController.cs",
+              "RelativeToolTip": "WebApplication1\\Controllers\\EquipmentController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAB0AAAANAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-03T01:24:49.567Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "EquipmentRepository.cs",
+              "DocumentMoniker": "C:\\Users\\user\\source\\repos\\WebApplication1\\WebApplication1\\Repositories\\EquipmentRepository.cs",
+              "RelativeDocumentMoniker": "WebApplication1\\Repositories\\EquipmentRepository.cs",
+              "ToolTip": "C:\\Users\\user\\source\\repos\\WebApplication1\\WebApplication1\\Repositories\\EquipmentRepository.cs",
+              "RelativeToolTip": "WebApplication1\\Repositories\\EquipmentRepository.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAqwAUAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-02T22:22:28.97Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "TrainersController.cs",
+              "DocumentMoniker": "C:\\Users\\user\\source\\repos\\WebApplication1\\WebApplication1\\Controllers\\TrainersController.cs",
+              "RelativeDocumentMoniker": "WebApplication1\\Controllers\\TrainersController.cs",
+              "ToolTip": "C:\\Users\\user\\source\\repos\\WebApplication1\\WebApplication1\\Controllers\\TrainersController.cs",
+              "RelativeToolTip": "WebApplication1\\Controllers\\TrainersController.cs",
+              "ViewState": "AgIAAEIAAAAAAAAAAAA4wEsAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-02T14:20:25.382Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "TrainerService.cs",
+              "DocumentMoniker": "C:\\Users\\user\\source\\repos\\WebApplication1\\WebApplication1\\Services\\TrainerService.cs",
+              "RelativeDocumentMoniker": "WebApplication1\\Services\\TrainerService.cs",
+              "ToolTip": "C:\\Users\\user\\source\\repos\\WebApplication1\\WebApplication1\\Services\\TrainerService.cs",
+              "RelativeToolTip": "WebApplication1\\Services\\TrainerService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAFAAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-02T14:19:59.291Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 23,
+              "Title": "ITrainerService.cs",
+              "DocumentMoniker": "C:\\Users\\user\\source\\repos\\WebApplication1\\WebApplication1\\Services\\ITrainerService.cs",
+              "RelativeDocumentMoniker": "WebApplication1\\Services\\ITrainerService.cs",
+              "ToolTip": "C:\\Users\\user\\source\\repos\\WebApplication1\\WebApplication1\\Services\\ITrainerService.cs",
+              "RelativeToolTip": "WebApplication1\\Services\\ITrainerService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-02T14:19:47.522Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "TrainerRepository.cs",
+              "DocumentMoniker": "C:\\Users\\user\\source\\repos\\WebApplication1\\WebApplication1\\Repositories\\TrainerRepository.cs",
+              "RelativeDocumentMoniker": "WebApplication1\\Repositories\\TrainerRepository.cs",
+              "ToolTip": "C:\\Users\\user\\source\\repos\\WebApplication1\\WebApplication1\\Repositories\\TrainerRepository.cs",
+              "RelativeToolTip": "WebApplication1\\Repositories\\TrainerRepository.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-02T14:19:26.351Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 24,
+              "Title": "ITrainerRepository.cs",
+              "DocumentMoniker": "C:\\Users\\user\\source\\repos\\WebApplication1\\WebApplication1\\Repositories\\ITrainerRepository.cs",
+              "RelativeDocumentMoniker": "WebApplication1\\Repositories\\ITrainerRepository.cs",
+              "ToolTip": "C:\\Users\\user\\source\\repos\\WebApplication1\\WebApplication1\\Repositories\\ITrainerRepository.cs",
+              "RelativeToolTip": "WebApplication1\\Repositories\\ITrainerRepository.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-02T14:19:12.18Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 25,
+              "Title": "TrainerExceptions.cs",
+              "DocumentMoniker": "C:\\Users\\user\\source\\repos\\WebApplication1\\WebApplication1\\Exceptions\\TrainerExceptions.cs",
+              "RelativeDocumentMoniker": "WebApplication1\\Exceptions\\TrainerExceptions.cs",
+              "ToolTip": "C:\\Users\\user\\source\\repos\\WebApplication1\\WebApplication1\\Exceptions\\TrainerExceptions.cs",
+              "RelativeToolTip": "WebApplication1\\Exceptions\\TrainerExceptions.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAABUAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-02T14:18:56.061Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 26,
+              "Title": "TrainerDtos.cs",
+              "DocumentMoniker": "C:\\Users\\user\\source\\repos\\WebApplication1\\WebApplication1\\DTOs\\TrainerDtos.cs",
+              "RelativeDocumentMoniker": "WebApplication1\\DTOs\\TrainerDtos.cs",
+              "ToolTip": "C:\\Users\\user\\source\\repos\\WebApplication1\\WebApplication1\\DTOs\\TrainerDtos.cs",
+              "RelativeToolTip": "WebApplication1\\DTOs\\TrainerDtos.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABsAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-02T14:18:39.727Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Trainer.cs",
+              "DocumentMoniker": "C:\\Users\\user\\source\\repos\\WebApplication1\\WebApplication1\\Models\\Trainer.cs",
+              "RelativeDocumentMoniker": "WebApplication1\\Models\\Trainer.cs",
+              "ToolTip": "C:\\Users\\user\\source\\repos\\WebApplication1\\WebApplication1\\Models\\Trainer.cs",
+              "RelativeToolTip": "WebApplication1\\Models\\Trainer.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-02T14:18:26.954Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 35,
+              "Title": "MemberService.cs",
+              "DocumentMoniker": "C:\\Users\\user\\source\\repos\\WebApplication1\\WebApplication1\\Services\\MemberService.cs",
+              "RelativeDocumentMoniker": "WebApplication1\\Services\\MemberService.cs",
+              "ToolTip": "C:\\Users\\user\\source\\repos\\WebApplication1\\WebApplication1\\Services\\MemberService.cs",
+              "RelativeToolTip": "WebApplication1\\Services\\MemberService.cs",
+              "ViewState": "AgIAAIIAAAAAAAAAAAAAAHIAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-02T13:40:17.33Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "GymDbContext.cs",
+              "DocumentMoniker": "C:\\Users\\user\\source\\repos\\WebApplication1\\WebApplication1\\Data\\GymDbContext.cs",
+              "RelativeDocumentMoniker": "WebApplication1\\Data\\GymDbContext.cs",
+              "ToolTip": "C:\\Users\\user\\source\\repos\\WebApplication1\\WebApplication1\\Data\\GymDbContext.cs",
+              "RelativeToolTip": "WebApplication1\\Data\\GymDbContext.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAABTAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-02T13:38:36.586Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "MemberRepository.cs",
+              "DocumentMoniker": "C:\\Users\\user\\source\\repos\\WebApplication1\\WebApplication1\\Repositories\\MemberRepository.cs",
+              "RelativeDocumentMoniker": "WebApplication1\\Repositories\\MemberRepository.cs",
+              "ToolTip": "C:\\Users\\user\\source\\repos\\WebApplication1\\WebApplication1\\Repositories\\MemberRepository.cs",
+              "RelativeToolTip": "WebApplication1\\Repositories\\MemberRepository.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-02T13:36:34.309Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 34,
+              "Title": "IMemberRepository.cs",
+              "DocumentMoniker": "C:\\Users\\user\\source\\repos\\WebApplication1\\WebApplication1\\Repositories\\IMemberRepository.cs",
+              "RelativeDocumentMoniker": "WebApplication1\\Repositories\\IMemberRepository.cs",
+              "ToolTip": "C:\\Users\\user\\source\\repos\\WebApplication1\\WebApplication1\\Repositories\\IMemberRepository.cs",
+              "RelativeToolTip": "WebApplication1\\Repositories\\IMemberRepository.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-02T13:36:31.794Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 36,
+              "Title": "launchSettings.json",
+              "DocumentMoniker": "C:\\Users\\user\\source\\repos\\WebApplication1\\WebApplication1\\Properties\\launchSettings.json",
+              "RelativeDocumentMoniker": "WebApplication1\\Properties\\launchSettings.json",
+              "ToolTip": "C:\\Users\\user\\source\\repos\\WebApplication1\\WebApplication1\\Properties\\launchSettings.json",
+              "RelativeToolTip": "WebApplication1\\Properties\\launchSettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAbAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-12-02T02:41:49.631Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 37,
+              "Title": "WebApplication1",
+              "DocumentMoniker": "C:\\Users\\user\\source\\repos\\WebApplication1\\WebApplication1\\WebApplication1.csproj",
+              "RelativeDocumentMoniker": "WebApplication1\\WebApplication1.csproj",
+              "ToolTip": "C:\\Users\\user\\source\\repos\\WebApplication1\\WebApplication1\\WebApplication1.csproj",
+              "RelativeToolTip": "WebApplication1\\WebApplication1.csproj",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAANAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2026-12-02T02:37:53.908Z",
+              "OwnerCaption": "WebApplication1"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "Member.cs",
+              "DocumentMoniker": "C:\\Users\\user\\source\\repos\\WebApplication1\\WebApplication1\\Models\\Member.cs",
+              "RelativeDocumentMoniker": "WebApplication1\\Models\\Member.cs",
+              "ToolTip": "C:\\Users\\user\\source\\repos\\WebApplication1\\WebApplication1\\Models\\Member.cs",
+              "RelativeToolTip": "WebApplication1\\Models\\Member.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABsAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-02T02:31:45.813Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 27,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "C:\\Users\\user\\source\\repos\\WebApplication1\\WebApplication1\\appsettings.json",
+              "RelativeDocumentMoniker": "WebApplication1\\appsettings.json",
+              "ToolTip": "C:\\Users\\user\\source\\repos\\WebApplication1\\WebApplication1\\appsettings.json",
+              "RelativeToolTip": "WebApplication1\\appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-12-02T02:21:34.81Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\user\\source\\repos\\WebApplication1\\WebApplication1\\Program.cs",
+              "RelativeDocumentMoniker": "WebApplication1\\Program.cs",
+              "ToolTip": "C:\\Users\\user\\source\\repos\\WebApplication1\\WebApplication1\\Program.cs",
+              "RelativeToolTip": "WebApplication1\\Program.cs",
+              "ViewState": "AgIAAAoAAAAAAAAAAAAqwBsAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-02T02:21:15.383Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 38,
+              "Title": "WebApplication1",
+              "DocumentMoniker": "C:\\Users\\user\\source\\repos\\WebApplication1\\WebApplication1\\WebApplication1.csproj",
+              "RelativeDocumentMoniker": "WebApplication1\\WebApplication1.csproj",
+              "ToolTip": "C:\\Users\\user\\source\\repos\\WebApplication1\\WebApplication1\\WebApplication1.csproj",
+              "RelativeToolTip": "WebApplication1\\WebApplication1.csproj",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2026-12-02T02:15:50.782Z",
+              "OwnerCaption": "WebApplication1"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 28,
+              "Title": "MembershipPlansController.cs",
+              "DocumentMoniker": "C:\\Users\\user\\source\\repos\\WebApplication1\\WebApplication1\\Controllers\\MembershipPlansController.cs",
+              "RelativeDocumentMoniker": "WebApplication1\\Controllers\\MembershipPlansController.cs",
+              "ToolTip": "C:\\Users\\user\\source\\repos\\WebApplication1\\WebApplication1\\Controllers\\MembershipPlansController.cs",
+              "RelativeToolTip": "WebApplication1\\Controllers\\MembershipPlansController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAE8AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-02T02:15:18.495Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "MembershipPlanService.cs",
+              "DocumentMoniker": "C:\\Users\\user\\source\\repos\\WebApplication1\\WebApplication1\\Services\\MembershipPlanService.cs",
+              "RelativeDocumentMoniker": "WebApplication1\\Services\\MembershipPlanService.cs",
+              "ToolTip": "C:\\Users\\user\\source\\repos\\WebApplication1\\WebApplication1\\Services\\MembershipPlanService.cs",
+              "RelativeToolTip": "WebApplication1\\Services\\MembershipPlanService.cs",
+              "ViewState": "AgIAABEAAAAAAAAAAAA9wCwAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-02T02:14:46.28Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 29,
+              "Title": "IMembershipPlanService.cs",
+              "DocumentMoniker": "C:\\Users\\user\\source\\repos\\WebApplication1\\WebApplication1\\Services\\IMembershipPlanService.cs",
+              "RelativeDocumentMoniker": "WebApplication1\\Services\\IMembershipPlanService.cs",
+              "ToolTip": "C:\\Users\\user\\source\\repos\\WebApplication1\\WebApplication1\\Services\\IMembershipPlanService.cs",
+              "RelativeToolTip": "WebApplication1\\Services\\IMembershipPlanService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-02T02:14:30.575Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 31,
+              "Title": "IMembershipPlanRepository.cs",
+              "DocumentMoniker": "C:\\Users\\user\\source\\repos\\WebApplication1\\WebApplication1\\Repositories\\IMembershipPlanRepository.cs",
+              "RelativeDocumentMoniker": "WebApplication1\\Repositories\\IMembershipPlanRepository.cs",
+              "ToolTip": "C:\\Users\\user\\source\\repos\\WebApplication1\\WebApplication1\\Repositories\\IMembershipPlanRepository.cs",
+              "RelativeToolTip": "WebApplication1\\Repositories\\IMembershipPlanRepository.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-02T02:13:35.548Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 30,
+              "Title": "MembershipPlanRepository.cs",
+              "DocumentMoniker": "C:\\Users\\user\\source\\repos\\WebApplication1\\WebApplication1\\Repositories\\MembershipPlanRepository.cs",
+              "RelativeDocumentMoniker": "WebApplication1\\Repositories\\MembershipPlanRepository.cs",
+              "ToolTip": "C:\\Users\\user\\source\\repos\\WebApplication1\\WebApplication1\\Repositories\\MembershipPlanRepository.cs",
+              "RelativeToolTip": "WebApplication1\\Repositories\\MembershipPlanRepository.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAADIAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-02T02:13:20.51Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 32,
+              "Title": "MembershipPlanExceptions.cs",
+              "DocumentMoniker": "C:\\Users\\user\\source\\repos\\WebApplication1\\WebApplication1\\Exceptions\\MembershipPlanExceptions.cs",
+              "RelativeDocumentMoniker": "WebApplication1\\Exceptions\\MembershipPlanExceptions.cs",
+              "ToolTip": "C:\\Users\\user\\source\\repos\\WebApplication1\\WebApplication1\\Exceptions\\MembershipPlanExceptions.cs",
+              "RelativeToolTip": "WebApplication1\\Exceptions\\MembershipPlanExceptions.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAABUAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-02T02:12:37.998Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 33,
+              "Title": "MembershipPlanDtos.cs",
+              "DocumentMoniker": "C:\\Users\\user\\source\\repos\\WebApplication1\\WebApplication1\\DTOs\\MembershipPlanDtos.cs",
+              "RelativeDocumentMoniker": "WebApplication1\\DTOs\\MembershipPlanDtos.cs",
+              "ToolTip": "C:\\Users\\user\\source\\repos\\WebApplication1\\WebApplication1\\DTOs\\MembershipPlanDtos.cs",
+              "RelativeToolTip": "WebApplication1\\DTOs\\MembershipPlanDtos.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABcAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-02T02:11:40.955Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "MembershipPlan.cs",
+              "DocumentMoniker": "C:\\Users\\user\\source\\repos\\WebApplication1\\WebApplication1\\Models\\MembershipPlan.cs",
+              "RelativeDocumentMoniker": "WebApplication1\\Models\\MembershipPlan.cs",
+              "ToolTip": "C:\\Users\\user\\source\\repos\\WebApplication1\\WebApplication1\\Models\\MembershipPlan.cs",
+              "RelativeToolTip": "WebApplication1\\Models\\MembershipPlan.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-02T02:10:49.546Z",
+              "OwnerCaption": "%2"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
