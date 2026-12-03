@@ -1,10 +1,7 @@
-// Controllers/EquipmentController.cs
 using GymManagementSystem.DTOs;
 using GymManagementSystem.Models;
 using GymManagementSystem.Services;
 using Microsoft.AspNetCore.Mvc;
-using GymManagementSystem.Api.DTOs;
-using GymManagementSystem.Api.Services;
 
 namespace GymManagementSystem.Controllers;
 

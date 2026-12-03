@@ -49,6 +49,66 @@ public class AttendanceService : IAttendanceService
             throw AlreadyInside(memberId);
         }
     }
+    // Services/AttendanceService.cs  (add these inside the class)
+    public async Task<AttendanceResponse> CreateAsync(AttendanceCreateRequest request)
+    {
+        var now = CaptureUtcNow();
+        var memberId = request.MemberId!.Value;
+
+        var member = await _members.GetByIdAsync(memberId)
+            ?? throw new NotFoundException("Member not found.");
+
+        var end = member.MembershipEndDate;
+        if (end is null || now < member.MembershipStartDate || now >= end.Value)
+            throw new ForbiddenException("Member membership has expired.");
+
+        if (await _repo.GetActiveAsync(memberId) is not null)
+            throw new ConflictException("Member already checked in.");
+
+        var attendance = new Attendance
+        {
+            MemberId = memberId,
+            Member = member,
+            CheckInTime = ToUtc(request.CheckInTime!.Value)
+        };
+
+        try
+        {
+            return ToResponse(await _repo.AddAsync(attendance));
+        }
+        catch (DbUpdateException ex) when (IsActiveVisitUniqueViolation(ex))
+        {
+            throw new ConflictException("Member already checked in.");
+        }
+    }
+
+    public async Task<AttendanceResponse> UpdateAsync(int id, AttendanceUpdateRequest request)
+    {
+        var attendance = await _repo.GetByIdAsync(id)
+            ?? throw new NotFoundException("Attendance record not found.");
+
+        var checkIn = request.CheckInTime is { } ci ? ToUtc(ci) : attendance.CheckInTime;
+        var checkOut = ToUtc(request.CheckOutTime!.Value);
+
+        if (checkOut <= checkIn)
+            throw new InvalidAttendanceException("Invalid attendance time.");
+
+        if (attendance.CheckOutTime is not null
+            || !await _repo.UpdateTimesAsync(id, checkIn, checkOut))
+            throw new ConflictException("Cannot check out without an active check-in.");
+
+        attendance.CheckInTime = checkIn;
+        attendance.CheckOutTime = checkOut;
+        return ToResponse(attendance);
+    }
+
+    // Npgsql (timestamptz) only accepts UTC DateTimes.
+    private static DateTime ToUtc(DateTime value) => value.Kind switch
+    {
+        DateTimeKind.Utc => value,
+        DateTimeKind.Local => value.ToUniversalTime(),
+        _ => DateTime.SpecifyKind(value, DateTimeKind.Utc)
+    };
 
     public async Task<AttendanceResponse> CheckOutAsync(AttendanceRequest request)
     {

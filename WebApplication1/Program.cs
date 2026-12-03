@@ -3,7 +3,6 @@ using GymManagementSystem.Data;
 using GymManagementSystem.Repositories;
 using GymManagementSystem.Services;
 using Microsoft.EntityFrameworkCore;
-using GymManagementSystem.Api.Repositories;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -30,9 +29,9 @@ builder.Services.AddScoped<IMembershipPlanService, MembershipPlanService>();
 builder.Services.AddScoped<ITrainerRepository, TrainerRepository>();
 builder.Services.AddScoped<ITrainerService, TrainerService>();
 
-// Dependency injection - Equipment (only keep these if the files exist)
+// Dependency injection - Equipment
 builder.Services.AddScoped<IEquipmentRepository, EquipmentRepository>();
-// builder.Services.AddScoped<IEquipmentService, EquipmentService>();
+builder.Services.AddScoped<IEquipmentService, EquipmentService>();
 
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();

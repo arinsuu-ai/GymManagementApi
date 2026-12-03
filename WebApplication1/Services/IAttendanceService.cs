@@ -10,4 +10,7 @@ public interface IAttendanceService
     Task<AttendanceResponse> GetByIdAsync(int id);
     Task<List<AttendanceResponse>> HistoryAsync(int memberId);
     Task<List<AttendanceResponse>> TodayAsync();
+    // Services/IAttendanceService.cs  (add these lines)
+    Task<AttendanceResponse> CreateAsync(AttendanceCreateRequest request);
+    Task<AttendanceResponse> UpdateAsync(int id, AttendanceUpdateRequest request);
 }

@@ -1,91 +1,170 @@
-using System.ComponentModel.DataAnnotations;
-using GymManagementSystem.Models;
-using GymManagementSystem.Services;
-using Microsoft.AspNetCore.Mvc;
+    using GymManagementSystem.Models;
+    using GymManagementSystem.Services;
+    using Microsoft.AspNetCore.Mvc;
+    using Microsoft.EntityFrameworkCore;
+    using System.ComponentModel.DataAnnotations;
 
-namespace GymManagementSystem.Controllers;
+    namespace GymManagementSystem.Controllers;
 
-[ApiController]
-[Route("api/attendance")]
-[Produces("application/json")]
-public class AttendanceController : ControllerBase
-{
-    private readonly IAttendanceService _service;
+    [ApiController]
+    [Route("api/[controller]")]
+    [Produces("application/json")]
+    public class AttendanceController : ControllerBase
+    {
+        private readonly IAttendanceService _service;
 
-    public AttendanceController(IAttendanceService service) => _service = service;
+        public AttendanceController(IAttendanceService service) => _service = service;
 
-    /// <summary>Check in an eligible member using the server UTC clock.</summary>
-    [HttpPost("check-in")]
+        /// <summary>Check in an eligible member using the server UTC clock.</summary>
+        [HttpPost("check-in")]
+        [ProducesResponseType(typeof(AttendanceResponse), StatusCodes.Status201Created)]
+        [ProducesResponseType(typeof(ValidationProblemDetails), StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status403Forbidden)]
+        [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
+        [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status409Conflict)]
+        public async Task<ActionResult<AttendanceResponse>> CheckIn([FromBody] AttendanceRequest request)
+        {
+            try
+            {
+                var created = await _service.CheckInAsync(request);
+                return CreatedAtAction(nameof(GetById), new { id = created.Id }, created);
+            }
+            catch (ForbiddenException ex) { return Problem(ex.Message, statusCode: StatusCodes.Status403Forbidden, title: "Forbidden"); }
+            catch (NotFoundException ex) { return Problem(ex.Message, statusCode: StatusCodes.Status404NotFound, title: "Not Found"); }
+            catch (ConflictException ex) { return Problem(ex.Message, statusCode: StatusCodes.Status409Conflict, title: "Conflict"); }
+        }
+
+        /// <summary>Close the member's active visit, including after membership expiry.</summary>
+        [HttpPost("check-out")]
+        [ProducesResponseType(typeof(AttendanceResponse), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(ValidationProblemDetails), StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
+        [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status409Conflict)]
+        public async Task<ActionResult<AttendanceResponse>> CheckOut([FromBody] AttendanceRequest request)
+        {
+            try
+            {
+                return Ok(await _service.CheckOutAsync(request));
+            }
+            catch (NotFoundException ex) { return Problem(ex.Message, statusCode: StatusCodes.Status404NotFound, title: "Not Found"); }
+            catch (ConflictException ex) { return Problem(ex.Message, statusCode: StatusCodes.Status409Conflict, title: "Conflict"); }
+        }
+
+        /// <summary>Retrieve attendance, newest check-in first.</summary>
+        [HttpGet]
+        [ProducesResponseType(typeof(List<AttendanceResponse>), StatusCodes.Status200OK)]
+        public async Task<ActionResult<List<AttendanceResponse>>> GetAll() =>
+            Ok(await _service.GetAllAsync());
+
+        /// <summary>Retrieve an attendance record by ID.</summary>
+        [HttpGet("{id:int}")]
+        [ProducesResponseType(typeof(AttendanceResponse), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(ValidationProblemDetails), StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
+        public async Task<ActionResult<AttendanceResponse>> GetById([Range(1, int.MaxValue)] int id)
+        {
+            try
+            {
+                return Ok(await _service.GetByIdAsync(id));
+            }
+            catch (NotFoundException ex) { return Problem(ex.Message, statusCode: StatusCodes.Status404NotFound, title: "Not Found"); }
+        }
+
+        /// <summary>Retrieve a registered member's attendance history, newest check-in first.</summary>
+        [HttpGet("member/{memberId}")]
+        [ProducesResponseType(typeof(List<AttendanceResponse>), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(ValidationProblemDetails), StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
+        public async Task<ActionResult<List<AttendanceResponse>>> History([Range(1, int.MaxValue)] int memberId)
+        {
+            try
+            {
+                return Ok(await _service.HistoryAsync(memberId));
+            }
+            catch (NotFoundException ex) { return Problem(ex.Message, statusCode: StatusCodes.Status404NotFound, title: "Not Found"); }
+        }
+
+              // Npgsql (timestamptz) only accepts UTC DateTimes.
+        private static DateTime ToUtc(DateTime value) => value.Kind switch
+        {
+            DateTimeKind.Utc => value,
+            DateTimeKind.Local => value.ToUniversalTime(),
+            _ => DateTime.SpecifyKind(value, DateTimeKind.Utc)
+        };
+
+
+
+
+        /// <summary>Retrieve everyone currently inside, including visits opened before midnight.</summary>
+        [HttpGet("today")]
+        [ProducesResponseType(typeof(List<AttendanceResponse>), StatusCodes.Status200OK)]
+        public async Task<ActionResult<List<AttendanceResponse>>> Today() =>
+            Ok(await _service.TodayAsync());
+
+    /// <summary>Create an attendance record manually.</summary>
+    [HttpPost]
     [ProducesResponseType(typeof(AttendanceResponse), StatusCodes.Status201Created)]
-    [ProducesResponseType(typeof(ValidationProblemDetails), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status403Forbidden)]
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status409Conflict)]
-    public async Task<ActionResult<AttendanceResponse>> CheckIn([FromBody] AttendanceRequest request)
+    public async Task<ActionResult<AttendanceResponse>> Create(
+        [FromBody] AttendanceCreateRequest request)
     {
         try
         {
-            var created = await _service.CheckInAsync(request);
-            return CreatedAtAction(nameof(GetById), new { id = created.Id }, created);
+            var created = await _service.CreateAsync(request);
+
+            return CreatedAtAction(
+                nameof(GetById),
+                new { id = created.Id },
+                created);
         }
-        catch (ForbiddenException ex) { return Problem(ex.Message, statusCode: StatusCodes.Status403Forbidden, title: "Forbidden"); }
-        catch (NotFoundException ex) { return Problem(ex.Message, statusCode: StatusCodes.Status404NotFound, title: "Not Found"); }
-        catch (ConflictException ex) { return Problem(ex.Message, statusCode: StatusCodes.Status409Conflict, title: "Conflict"); }
+        catch (ForbiddenException ex)
+        {
+            return Problem(ex.Message, statusCode: 403, title: "Forbidden");
+        }
+        catch (NotFoundException ex)
+        {
+            return Problem(ex.Message, statusCode: 404, title: "Not Found");
+        }
+        catch (ConflictException ex)
+        {
+            return Problem(ex.Message, statusCode: 409, title: "Conflict");
+        }
     }
 
-    /// <summary>Close the member's active visit, including after membership expiry.</summary>
-    [HttpPost("check-out")]
+    /// <summary>Update an existing attendance record.</summary>
+    [HttpPut("{id:int}")]
     [ProducesResponseType(typeof(AttendanceResponse), StatusCodes.Status200OK)]
-    [ProducesResponseType(typeof(ValidationProblemDetails), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status409Conflict)]
-    public async Task<ActionResult<AttendanceResponse>> CheckOut([FromBody] AttendanceRequest request)
+    public async Task<ActionResult<AttendanceResponse>> Update(
+        int id,
+        [FromBody] AttendanceUpdateRequest request)
     {
         try
         {
-            return Ok(await _service.CheckOutAsync(request));
+            return Ok(await _service.UpdateAsync(id, request));
         }
-        catch (NotFoundException ex) { return Problem(ex.Message, statusCode: StatusCodes.Status404NotFound, title: "Not Found"); }
-        catch (ConflictException ex) { return Problem(ex.Message, statusCode: StatusCodes.Status409Conflict, title: "Conflict"); }
-    }
-
-    /// <summary>Retrieve attendance, newest check-in first.</summary>
-    [HttpGet]
-    [ProducesResponseType(typeof(List<AttendanceResponse>), StatusCodes.Status200OK)]
-    public async Task<ActionResult<List<AttendanceResponse>>> GetAll() =>
-        Ok(await _service.GetAllAsync());
-
-    /// <summary>Retrieve an attendance record by ID.</summary>
-    [HttpGet("{id:int}")]
-    [ProducesResponseType(typeof(AttendanceResponse), StatusCodes.Status200OK)]
-    [ProducesResponseType(typeof(ValidationProblemDetails), StatusCodes.Status400BadRequest)]
-    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
-    public async Task<ActionResult<AttendanceResponse>> GetById([Range(1, int.MaxValue)] int id)
-    {
-        try
+        catch (InvalidAttendanceException ex)
         {
-            return Ok(await _service.GetByIdAsync(id));
+            return Problem(ex.Message, statusCode: 400, title: "Invalid Attendance");
         }
-        catch (NotFoundException ex) { return Problem(ex.Message, statusCode: StatusCodes.Status404NotFound, title: "Not Found"); }
-    }
-
-    /// <summary>Retrieve a registered member's attendance history, newest check-in first.</summary>
-    [HttpGet("member/{memberId}")]
-    [ProducesResponseType(typeof(List<AttendanceResponse>), StatusCodes.Status200OK)]
-    [ProducesResponseType(typeof(ValidationProblemDetails), StatusCodes.Status400BadRequest)]
-    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
-    public async Task<ActionResult<List<AttendanceResponse>>> History([Range(1, int.MaxValue)] int memberId)
-    {
-        try
+        catch (NotFoundException ex)
         {
-            return Ok(await _service.HistoryAsync(memberId));
+            return Problem(ex.Message, statusCode: 404, title: "Not Found");
         }
-        catch (NotFoundException ex) { return Problem(ex.Message, statusCode: StatusCodes.Status404NotFound, title: "Not Found"); }
+        catch (ConflictException ex)
+        {
+            return Problem(ex.Message, statusCode: 409, title: "Conflict");
+        }
     }
 
-    /// <summary>Retrieve everyone currently inside, including visits opened before midnight.</summary>
-    [HttpGet("today")]
-    [ProducesResponseType(typeof(List<AttendanceResponse>), StatusCodes.Status200OK)]
-    public async Task<ActionResult<List<AttendanceResponse>>> Today() =>
-        Ok(await _service.TodayAsync());
+
+
+
+
+
+
 }

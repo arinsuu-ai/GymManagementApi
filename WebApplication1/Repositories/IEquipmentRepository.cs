@@ -1,6 +1,7 @@
+// Repositories/IEquipmentRepository.cs
 using GymManagementSystem.Models;
 
-namespace GymManagementSystem.Api.Repositories;
+namespace GymManagementSystem.Repositories;
 
 public interface IEquipmentRepository
 {

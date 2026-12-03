@@ -1,4 +1,4 @@
-namespace GymManagementSystem.Api.Services;
+namespace GymManagementSystem.Services;
 
 public enum ServiceStatus { Ok, BadRequest, NotFound, Conflict }
 

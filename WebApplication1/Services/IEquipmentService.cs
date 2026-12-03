@@ -1,7 +1,9 @@
-using GymManagementSystem.Api.DTOs;
+// Services/IEquipmentService.cs
+using GymManagementSystem.Services;
+using GymManagementSystem.DTOs;
 using GymManagementSystem.Models;
 
-namespace GymManagementSystem.Api.Services;
+namespace GymManagementSystem.Services;
 
 public interface IEquipmentService
 {

@@ -77,7 +77,7 @@ public class MembershipPlanService : IMembershipPlanService
         if (string.IsNullOrWhiteSpace(name))
             throw new PlanValidationException("Name is required.");
         if (price is null || price < 0)
-            throw new PlanValidationException("Invalid price. Price must not be negative.");
+            throw new PlanValidationException("Invalid price.");
         if (days is null || days <= 0)
             throw new PlanValidationException("Duration must be greater than 0.");
 

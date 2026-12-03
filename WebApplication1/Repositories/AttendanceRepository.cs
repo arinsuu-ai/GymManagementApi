@@ -53,6 +53,18 @@ public class AttendanceRepository : IAttendanceRepository
         return changed == 1;
     }
 
+    // Repositories/AttendanceRepository.cs  (add this method)
+    public async Task<bool> UpdateTimesAsync(int id, DateTime checkIn, DateTime checkOut)
+    {
+        // Only an open visit can be closed.
+        var changed = await _context.Attendance
+            .Where(a => a.Id == id && a.CheckOutTime == null)
+            .ExecuteUpdateAsync(s => s
+                .SetProperty(a => a.CheckInTime, checkIn)
+                .SetProperty(a => a.CheckOutTime, (DateTime?)checkOut));
+        return changed == 1;
+    }
+
     private IQueryable<Attendance> WithMembers() =>
         _context.Attendance.AsNoTracking().Include(a => a.Member);
 }

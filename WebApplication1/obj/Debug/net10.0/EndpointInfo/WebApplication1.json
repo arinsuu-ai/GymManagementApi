@@ -5,7 +5,7 @@
     "version": "1.0"
   },
   "paths": {
-    "/api/attendance/check-in": {
+    "/api/Attendance/check-in": {
       "post": {
         "tags": [
           "Attendance"
@@ -83,7 +83,7 @@
         }
       }
     },
-    "/api/attendance/check-out": {
+    "/api/Attendance/check-out": {
       "post": {
         "tags": [
           "Attendance"
@@ -151,7 +151,7 @@
         }
       }
     },
-    "/api/attendance": {
+    "/api/Attendance": {
       "get": {
         "tags": [
           "Attendance"
@@ -171,9 +171,75 @@
             }
           }
         }
+      },
+      "post": {
+        "tags": [
+          "Attendance"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AttendanceCreateRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AttendanceCreateRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/AttendanceCreateRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AttendanceResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
       }
     },
-    "/api/attendance/{id}": {
+    "/api/Attendance/{id}": {
       "get": {
         "tags": [
           "Attendance"
@@ -223,9 +289,86 @@
             }
           }
         }
+      },
+      "put": {
+        "tags": [
+          "Attendance"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AttendanceUpdateRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AttendanceUpdateRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/AttendanceUpdateRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AttendanceResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
       }
     },
-    "/api/attendance/member/{memberId}": {
+    "/api/Attendance/member/{memberId}": {
       "get": {
         "tags": [
           "Attendance"
@@ -280,7 +423,7 @@
         }
       }
     },
-    "/api/attendance/today": {
+    "/api/Attendance/today": {
       "get": {
         "tags": [
           "Attendance"
@@ -1631,6 +1774,26 @@
   },
   "components": {
     "schemas": {
+      "AttendanceCreateRequest": {
+        "required": [
+          "checkInTime",
+          "memberId"
+        ],
+        "type": "object",
+        "properties": {
+          "memberId": {
+            "maximum": 2147483647,
+            "minimum": 1,
+            "type": "integer",
+            "format": "int32"
+          },
+          "checkInTime": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "additionalProperties": false
+      },
       "AttendanceRequest": {
         "required": [
           "memberId"
@@ -1669,6 +1832,24 @@
             "type": "string",
             "format": "date-time",
             "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "AttendanceUpdateRequest": {
+        "required": [
+          "checkOutTime"
+        ],
+        "type": "object",
+        "properties": {
+          "checkInTime": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "checkOutTime": {
+            "type": "string",
+            "format": "date-time"
           }
         },
         "additionalProperties": false
@@ -1722,7 +1903,8 @@
       },
       "EquipmentRequest": {
         "required": [
-          "name"
+          "name",
+          "quantity"
         ],
         "type": "object",
         "properties": {
@@ -1884,16 +2066,18 @@
         "type": "object",
         "properties": {
           "name": {
-            "minLength": 1,
+            "maxLength": 100,
+            "minLength": 2,
             "type": "string"
           },
           "specialty": {
-            "minLength": 1,
+            "maxLength": 100,
+            "minLength": 0,
             "type": "string"
           },
           "phone": {
             "minLength": 1,
-            "pattern": "^\\+?[0-9]{10,15}$",
+            "pattern": "^[0-9]{11}$",
             "type": "string"
           },
           "isActive": {

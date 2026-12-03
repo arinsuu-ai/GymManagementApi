@@ -2,7 +2,6 @@
 using GymManagementSystem.Data;
 using GymManagementSystem.Models;
 using Microsoft.EntityFrameworkCore;
-using GymManagementSystem.Api.Repositories;
 
 namespace GymManagementSystem.Repositories;
 

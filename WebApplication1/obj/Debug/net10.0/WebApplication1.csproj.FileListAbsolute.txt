@@ -135,4 +135,5 @@ C:\Users\user\source\repos\WebApplication1\WebApplication1\bin\Debug\net10.0\ru\
 C:\Users\user\source\repos\WebApplication1\WebApplication1\bin\Debug\net10.0\tr\Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll
 C:\Users\user\source\repos\WebApplication1\WebApplication1\bin\Debug\net10.0\zh-Hans\Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll
 C:\Users\user\source\repos\WebApplication1\WebApplication1\bin\Debug\net10.0\zh-Hant\Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll
+C:\Users\user\source\repos\WebApplication1\WebApplication1\obj\Debug\net10.0\WebApplication1.sourcelink.json
 C:\Users\user\source\repos\WebApplication1\WebApplication1\obj\Debug\net10.0\staticwebassets.upToDateCheck.txt

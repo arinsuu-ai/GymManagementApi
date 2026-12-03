@@ -11,4 +11,6 @@ public interface IAttendanceRepository
     Task<Attendance?> GetActiveAsync(int memberId);
     Task<Attendance> AddAsync(Attendance attendance);
     Task<bool> TryCheckOutAsync(int id, DateTime checkOutTime);
+    // Repositories/IAttendanceRepository.cs  (add this line)
+    Task<bool> UpdateTimesAsync(int id, DateTime checkIn, DateTime checkOut);
 }

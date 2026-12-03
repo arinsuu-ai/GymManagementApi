@@ -2,7 +2,7 @@
   {
     "ContainingType": "GymManagementSystem.Controllers.AttendanceController",
     "Method": "GetAll",
-    "RelativePath": "api/attendance",
+    "RelativePath": "api/Attendance",
     "HttpMethod": "GET",
     "IsController": true,
     "Order": 0,
@@ -19,8 +19,53 @@
   },
   {
     "ContainingType": "GymManagementSystem.Controllers.AttendanceController",
+    "Method": "Create",
+    "RelativePath": "api/Attendance",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "request",
+        "Type": "GymManagementSystem.Models.AttendanceCreateRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "GymManagementSystem.Models.AttendanceResponse",
+        "MediaTypes": [
+          "application/json"
+        ],
+        "StatusCode": 201
+      },
+      {
+        "Type": "Microsoft.AspNetCore.Mvc.ProblemDetails",
+        "MediaTypes": [
+          "application/json"
+        ],
+        "StatusCode": 403
+      },
+      {
+        "Type": "Microsoft.AspNetCore.Mvc.ProblemDetails",
+        "MediaTypes": [
+          "application/json"
+        ],
+        "StatusCode": 404
+      },
+      {
+        "Type": "Microsoft.AspNetCore.Mvc.ProblemDetails",
+        "MediaTypes": [
+          "application/json"
+        ],
+        "StatusCode": 409
+      }
+    ]
+  },
+  {
+    "ContainingType": "GymManagementSystem.Controllers.AttendanceController",
     "Method": "GetById",
-    "RelativePath": "api/attendance/{id}",
+    "RelativePath": "api/Attendance/{id}",
     "HttpMethod": "GET",
     "IsController": true,
     "Order": 0,
@@ -57,8 +102,58 @@
   },
   {
     "ContainingType": "GymManagementSystem.Controllers.AttendanceController",
+    "Method": "Update",
+    "RelativePath": "api/Attendance/{id}",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      },
+      {
+        "Name": "request",
+        "Type": "GymManagementSystem.Models.AttendanceUpdateRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "GymManagementSystem.Models.AttendanceResponse",
+        "MediaTypes": [
+          "application/json"
+        ],
+        "StatusCode": 200
+      },
+      {
+        "Type": "Microsoft.AspNetCore.Mvc.ProblemDetails",
+        "MediaTypes": [
+          "application/json"
+        ],
+        "StatusCode": 400
+      },
+      {
+        "Type": "Microsoft.AspNetCore.Mvc.ProblemDetails",
+        "MediaTypes": [
+          "application/json"
+        ],
+        "StatusCode": 404
+      },
+      {
+        "Type": "Microsoft.AspNetCore.Mvc.ProblemDetails",
+        "MediaTypes": [
+          "application/json"
+        ],
+        "StatusCode": 409
+      }
+    ]
+  },
+  {
+    "ContainingType": "GymManagementSystem.Controllers.AttendanceController",
     "Method": "CheckIn",
-    "RelativePath": "api/attendance/check-in",
+    "RelativePath": "api/Attendance/check-in",
     "HttpMethod": "POST",
     "IsController": true,
     "Order": 0,
@@ -110,7 +205,7 @@
   {
     "ContainingType": "GymManagementSystem.Controllers.AttendanceController",
     "Method": "CheckOut",
-    "RelativePath": "api/attendance/check-out",
+    "RelativePath": "api/Attendance/check-out",
     "HttpMethod": "POST",
     "IsController": true,
     "Order": 0,
@@ -155,7 +250,7 @@
   {
     "ContainingType": "GymManagementSystem.Controllers.AttendanceController",
     "Method": "History",
-    "RelativePath": "api/attendance/member/{memberId}",
+    "RelativePath": "api/Attendance/member/{memberId}",
     "HttpMethod": "GET",
     "IsController": true,
     "Order": 0,
@@ -193,7 +288,7 @@
   {
     "ContainingType": "GymManagementSystem.Controllers.AttendanceController",
     "Method": "Today",
-    "RelativePath": "api/attendance/today",
+    "RelativePath": "api/Attendance/today",
     "HttpMethod": "GET",
     "IsController": true,
     "Order": 0,
@@ -218,7 +313,7 @@
     "Parameters": [
       {
         "Name": "request",
-        "Type": "GymManagementSystem.Api.DTOs.EquipmentRequest",
+        "Type": "GymManagementSystem.DTOs.EquipmentRequest",
         "IsRequired": true
       }
     ],
@@ -310,7 +405,7 @@
       },
       {
         "Name": "request",
-        "Type": "GymManagementSystem.Api.DTOs.EquipmentRequest",
+        "Type": "GymManagementSystem.DTOs.EquipmentRequest",
         "IsRequired": true
       }
     ],
@@ -396,7 +491,7 @@
       },
       {
         "Name": "request",
-        "Type": "GymManagementSystem.Api.DTOs.UpdateEquipmentStatusRequest",
+        "Type": "GymManagementSystem.DTOs.UpdateEquipmentStatusRequest",
         "IsRequired": true
       }
     ],

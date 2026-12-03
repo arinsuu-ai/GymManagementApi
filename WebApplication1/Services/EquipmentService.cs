@@ -1,8 +1,10 @@
-using GymManagementSystem.Api.DTOs;
+// Services/EquipmentService.cs
+using GymManagementSystem.Services;
+using GymManagementSystem.DTOs;
 using GymManagementSystem.Models;
-using GymManagementSystem.Api.Repositories;
+using GymManagementSystem.Repositories;
 
-namespace GymManagementSystem.Api.Services;
+namespace GymManagementSystem.Services;
 
 public class EquipmentService(IEquipmentRepository repository) : IEquipmentService
 {
@@ -17,12 +19,13 @@ public class EquipmentService(IEquipmentRepository repository) : IEquipmentServi
             : ServiceResult<Equipment>.Ok(equipment);
     }
 
-    // FR-10, FR-16, FR-17
     public async Task<ServiceResult<Equipment>> CreateAsync(EquipmentRequest request)
     {
         var name = request.Name.Trim();
         if (name.Length == 0)
             return ServiceResult<Equipment>.BadRequest("Name is required.");
+        if (request.Quantity is null)
+            return ServiceResult<Equipment>.BadRequest("Quantity is required.");
         if (request.Quantity <= 0)
             return ServiceResult<Equipment>.BadRequest("Quantity must be greater than 0.");
 
@@ -37,20 +40,19 @@ public class EquipmentService(IEquipmentRepository repository) : IEquipmentServi
         var created = await repository.AddAsync(new Equipment
         {
             Name = name,
-            Quantity = request.Quantity,
+            Quantity = request.Quantity.Value,
             Status = status,
             NextMaintenanceDate = ToUtc(request.NextMaintenanceDate)
         });
         return ServiceResult<Equipment>.Ok(created);
     }
 
-    // FR-13, FR-19
     public async Task<ServiceResult<Equipment>> UpdateAsync(int id, EquipmentRequest request)
     {
         var name = request.Name.Trim();
         if (name.Length == 0)
-            return ServiceResult<Equipment>.BadRequest("Name is required.");
-        if (request.Quantity <= 0)
+            return ServiceResult<Equipment>.BadRequest("Invalid equipment information.");
+        if (request.Quantity is null or <= 0)
             return ServiceResult<Equipment>.BadRequest("Quantity must be greater than 0.");
 
         string? newStatus = null;
@@ -65,15 +67,14 @@ public class EquipmentService(IEquipmentRepository repository) : IEquipmentServi
         if (equipment is null)
             return ServiceResult<Equipment>.NotFound("Equipment not found.");
 
-        // Retired equipment cannot be set back to Available (also applies via PUT).
         if (newStatus == EquipmentStatus.Available && equipment.Status == EquipmentStatus.Retired)
-            return ServiceResult<Equipment>.Conflict("Retired equipment cannot be set back to Available.");
+            return ServiceResult<Equipment>.Conflict("Invalid equipment status transition.");
 
         if (await repository.NameExistsAsync(name, excludeId: id))
             return ServiceResult<Equipment>.Conflict("Equipment name already exists.");
 
         equipment.Name = name;
-        equipment.Quantity = request.Quantity;
+        equipment.Quantity = request.Quantity.Value;
         equipment.Status = newStatus ?? equipment.Status;
         equipment.NextMaintenanceDate = ToUtc(request.NextMaintenanceDate);
 
@@ -81,7 +82,6 @@ public class EquipmentService(IEquipmentRepository repository) : IEquipmentServi
         return ServiceResult<Equipment>.Ok(equipment);
     }
 
-    // FR-14, FR-19
     public async Task<ServiceResult<bool>> DeleteAsync(int id)
     {
         var equipment = await repository.GetByIdAsync(id);
@@ -89,13 +89,12 @@ public class EquipmentService(IEquipmentRepository repository) : IEquipmentServi
             return ServiceResult<bool>.NotFound("Equipment not found.");
 
         if (equipment.Status == EquipmentStatus.UnderMaintenance)
-            return ServiceResult<bool>.Conflict("Equipment under maintenance cannot be deleted.");
+            return ServiceResult<bool>.Conflict("Cannot delete equipment under maintenance.");
 
         await repository.DeleteAsync(equipment);
         return ServiceResult<bool>.Ok(true);
     }
 
-    // FR-15, FR-16, FR-19
     public async Task<ServiceResult<Equipment>> UpdateStatusAsync(int id, string? status)
     {
         if (!EquipmentStatus.TryNormalize(status, out var newStatus))
@@ -106,14 +105,13 @@ public class EquipmentService(IEquipmentRepository repository) : IEquipmentServi
             return ServiceResult<Equipment>.NotFound("Equipment not found.");
 
         if (equipment.Status == EquipmentStatus.Retired && newStatus == EquipmentStatus.Available)
-            return ServiceResult<Equipment>.Conflict("Retired equipment cannot be set back to Available.");
+            return ServiceResult<Equipment>.Conflict("Invalid equipment status transition.");
 
         equipment.Status = newStatus;
         await repository.UpdateAsync(equipment);
         return ServiceResult<Equipment>.Ok(equipment);
     }
 
-    // FR-18: due or overdue, excluding Retired
     public async Task<ServiceResult<List<Equipment>>> GetDueForMaintenanceAsync() =>
         ServiceResult<List<Equipment>>.Ok(await repository.GetDueForMaintenanceAsync(DateTime.UtcNow));
 
