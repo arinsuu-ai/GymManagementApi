@@ -1,5 +1,5 @@
 // Services/EquipmentService.cs
-using GymManagementSystem.Services;
+using System.Text.RegularExpressions;
 using GymManagementSystem.DTOs;
 using GymManagementSystem.Models;
 using GymManagementSystem.Repositories;
@@ -8,6 +8,9 @@ namespace GymManagementSystem.Services;
 
 public class EquipmentService(IEquipmentRepository repository) : IEquipmentService
 {
+    // Letters, numbers and spaces only (no special characters).
+    private static readonly Regex NamePattern = new(@"^[\p{L}\p{N} ]+$", RegexOptions.Compiled);
+
     public async Task<ServiceResult<List<Equipment>>> GetAllAsync() =>
         ServiceResult<List<Equipment>>.Ok(await repository.GetAllAsync());
 
@@ -24,6 +27,11 @@ public class EquipmentService(IEquipmentRepository repository) : IEquipmentServi
         var name = request.Name.Trim();
         if (name.Length == 0)
             return ServiceResult<Equipment>.BadRequest("Name is required.");
+
+        var nameError = ValidateName(name);
+        if (nameError is not null)
+            return ServiceResult<Equipment>.BadRequest(nameError);
+
         if (request.Quantity is null)
             return ServiceResult<Equipment>.BadRequest("Quantity is required.");
         if (request.Quantity <= 0)
@@ -52,6 +60,11 @@ public class EquipmentService(IEquipmentRepository repository) : IEquipmentServi
         var name = request.Name.Trim();
         if (name.Length == 0)
             return ServiceResult<Equipment>.BadRequest("Invalid equipment information.");
+
+        var nameError = ValidateName(name);
+        if (nameError is not null)
+            return ServiceResult<Equipment>.BadRequest(nameError);
+
         if (request.Quantity is null or <= 0)
             return ServiceResult<Equipment>.BadRequest("Quantity must be greater than 0.");
 
@@ -114,6 +127,16 @@ public class EquipmentService(IEquipmentRepository repository) : IEquipmentServi
 
     public async Task<ServiceResult<List<Equipment>>> GetDueForMaintenanceAsync() =>
         ServiceResult<List<Equipment>>.Ok(await repository.GetDueForMaintenanceAsync(DateTime.UtcNow));
+
+    // Returns an error message, or null when the name is fine.
+    private static string? ValidateName(string name)
+    {
+        if (name.Length > 100)
+            return "Name must not exceed 100 characters.";
+        if (!NamePattern.IsMatch(name))
+            return "Name must not contain special characters.";
+        return null;
+    }
 
     // Npgsql (timestamptz) only accepts UTC DateTimes.
     private static DateTime? ToUtc(DateTime? value) => value switch
