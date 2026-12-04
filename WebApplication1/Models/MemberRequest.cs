@@ -7,8 +7,8 @@ public class MemberRequest
 {
     [Required(ErrorMessage = "Name is required.")]
     [StringLength(100, MinimumLength = 2, ErrorMessage = "Name must be 2 to 100 characters.")]
-    [RegularExpression(@"^\p{L}[\p{L}\s.'\-]*$",
-        ErrorMessage = "Name may only contain letters, spaces, periods, apostrophes and hyphens.")]
+    [RegularExpression(@"^[\p{L}\p{N} \-]+$",
+        ErrorMessage = "Name may only contain letters, numbers, spaces and hyphens.")]
     public string Name { get; set; } = string.Empty;
 
     [Required(ErrorMessage = "Email is required.")]

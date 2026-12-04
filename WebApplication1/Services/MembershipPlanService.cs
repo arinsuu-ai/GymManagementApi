@@ -76,6 +76,8 @@ public class MembershipPlanService : IMembershipPlanService
     {
         if (string.IsNullOrWhiteSpace(name))
             throw new PlanValidationException("Name is required.");
+        if (!System.Text.RegularExpressions.Regex.IsMatch(name.Trim(), @"^[\p{L}\p{N} \-]+$"))
+            throw new PlanValidationException("Name may only contain letters, numbers, spaces and hyphens.");
         if (price is null || price < 0)
             throw new PlanValidationException("Invalid price.");
         if (days is null || days <= 0)
