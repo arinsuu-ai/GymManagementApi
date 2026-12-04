@@ -104,7 +104,7 @@
     /// <summary>Create an attendance record manually.</summary>
     [HttpPost]
     [ProducesResponseType(typeof(AttendanceResponse), StatusCodes.Status201Created, Description = "Attendance record created with the supplied CheckInTime. CheckOutTime is null until the visit is closed.")]
-    [ProducesResponseType(typeof(ValidationProblemDetails), StatusCodes.Status400BadRequest, Description = "Member ID must be positive, and CheckInTime is required.")]
+    [ProducesResponseType(typeof(ValidationProblemDetails), StatusCodes.Status400BadRequest, Description = "Member ID must be positive. CheckInTime is required and cannot be in the future.")]
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status403Forbidden, Description = "The member's membership is not currently valid for attendance.")]
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound, Description = "No member matches the supplied ID.")]
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status409Conflict, Description = "The member already has an open attendance record.")]
@@ -119,6 +119,11 @@
                 nameof(GetById),
                 new { id = created.Id },
                 created);
+        }
+        catch (InvalidAttendanceException ex)
+        {
+            ModelState.AddModelError(nameof(request.CheckInTime), ex.Message);
+            return ValidationProblem(ModelState);
         }
         catch (ForbiddenException ex)
         {
@@ -137,7 +142,7 @@
     /// <summary>Update an existing attendance record.</summary>
     [HttpPut("{id:int}")]
     [ProducesResponseType(typeof(AttendanceResponse), StatusCodes.Status200OK, Description = "Attendance times updated. The response includes CheckInTime and CheckOutTime.")]
-    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status400BadRequest, Description = "A check-out time is required and must be later than check-in.")]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status400BadRequest, Description = "Check-out time is required and must be later than check-in at microsecond precision.")]
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound, Description = "No attendance record matches the supplied ID.")]
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status409Conflict, Description = "The attendance record is already closed or no active check-in can be updated.")]
     public async Task<ActionResult<AttendanceResponse>> Update(
