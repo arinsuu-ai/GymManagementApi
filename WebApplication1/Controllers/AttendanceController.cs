@@ -17,11 +17,11 @@
 
         /// <summary>Check in an eligible member using the server UTC clock.</summary>
         [HttpPost("check-in")]
-        [ProducesResponseType(typeof(AttendanceResponse), StatusCodes.Status201Created)]
-        [ProducesResponseType(typeof(ValidationProblemDetails), StatusCodes.Status400BadRequest)]
-        [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status403Forbidden)]
-        [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
-        [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status409Conflict)]
+        [ProducesResponseType(typeof(AttendanceResponse), StatusCodes.Status201Created, Description = "Member checked in. The response includes the new attendance record and its CheckInTime.")]
+        [ProducesResponseType(typeof(ValidationProblemDetails), StatusCodes.Status400BadRequest, Description = "Member ID is required and must be a positive number.")]
+        [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status403Forbidden, Description = "The membership is not currently valid for check-in.")]
+        [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound, Description = "No member matches the supplied ID.")]
+        [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status409Conflict, Description = "The member already has an open attendance record.")]
         public async Task<ActionResult<AttendanceResponse>> CheckIn([FromBody] AttendanceRequest request)
         {
             try
@@ -36,10 +36,10 @@
 
         /// <summary>Close the member's active visit, including after membership expiry.</summary>
         [HttpPost("check-out")]
-        [ProducesResponseType(typeof(AttendanceResponse), StatusCodes.Status200OK)]
-        [ProducesResponseType(typeof(ValidationProblemDetails), StatusCodes.Status400BadRequest)]
-        [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
-        [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status409Conflict)]
+        [ProducesResponseType(typeof(AttendanceResponse), StatusCodes.Status200OK, Description = "Visit closed successfully. The response includes the recorded CheckOutTime.")]
+        [ProducesResponseType(typeof(ValidationProblemDetails), StatusCodes.Status400BadRequest, Description = "Member ID is required and must be a positive number.")]
+        [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound, Description = "No member matches the supplied ID.")]
+        [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status409Conflict, Description = "The member has no open visit, or the check-out time is not later than check-in.")]
         public async Task<ActionResult<AttendanceResponse>> CheckOut([FromBody] AttendanceRequest request)
         {
             try
@@ -52,15 +52,15 @@
 
         /// <summary>Retrieve attendance, newest check-in first.</summary>
         [HttpGet]
-        [ProducesResponseType(typeof(List<AttendanceResponse>), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(List<AttendanceResponse>), StatusCodes.Status200OK, Description = "Returns all attendance records, newest check-in first. The list is empty when no records exist.")]
         public async Task<ActionResult<List<AttendanceResponse>>> GetAll() =>
             Ok(await _service.GetAllAsync());
 
         /// <summary>Retrieve an attendance record by ID.</summary>
         [HttpGet("{id:int}")]
-        [ProducesResponseType(typeof(AttendanceResponse), StatusCodes.Status200OK)]
-        [ProducesResponseType(typeof(ValidationProblemDetails), StatusCodes.Status400BadRequest)]
-        [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
+        [ProducesResponseType(typeof(AttendanceResponse), StatusCodes.Status200OK, Description = "Returns the attendance record matching the supplied ID.")]
+        [ProducesResponseType(typeof(ValidationProblemDetails), StatusCodes.Status400BadRequest, Description = "The attendance ID must be a positive number.")]
+        [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound, Description = "No attendance record matches the supplied ID.")]
         public async Task<ActionResult<AttendanceResponse>> GetById([Range(1, int.MaxValue)] int id)
         {
             try
@@ -72,9 +72,9 @@
 
         /// <summary>Retrieve a registered member's attendance history, newest check-in first.</summary>
         [HttpGet("member/{memberId}")]
-        [ProducesResponseType(typeof(List<AttendanceResponse>), StatusCodes.Status200OK)]
-        [ProducesResponseType(typeof(ValidationProblemDetails), StatusCodes.Status400BadRequest)]
-        [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
+        [ProducesResponseType(typeof(List<AttendanceResponse>), StatusCodes.Status200OK, Description = "Returns this member's attendance history, newest check-in first. The list is empty if no visits are recorded.")]
+        [ProducesResponseType(typeof(ValidationProblemDetails), StatusCodes.Status400BadRequest, Description = "Member ID must be a positive number.")]
+        [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound, Description = "No member matches the supplied ID.")]
         public async Task<ActionResult<List<AttendanceResponse>>> History([Range(1, int.MaxValue)] int memberId)
         {
             try
@@ -97,16 +97,17 @@
 
         /// <summary>Retrieve everyone currently inside, including visits opened before midnight.</summary>
         [HttpGet("today")]
-        [ProducesResponseType(typeof(List<AttendanceResponse>), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(List<AttendanceResponse>), StatusCodes.Status200OK, Description = "Returns members with an open visit, including visits that began before today. The list is empty when nobody is checked in.")]
         public async Task<ActionResult<List<AttendanceResponse>>> Today() =>
             Ok(await _service.TodayAsync());
 
     /// <summary>Create an attendance record manually.</summary>
     [HttpPost]
-    [ProducesResponseType(typeof(AttendanceResponse), StatusCodes.Status201Created)]
-    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status403Forbidden)]
-    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
-    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status409Conflict)]
+    [ProducesResponseType(typeof(AttendanceResponse), StatusCodes.Status201Created, Description = "Attendance record created with the supplied CheckInTime. CheckOutTime is null until the visit is closed.")]
+    [ProducesResponseType(typeof(ValidationProblemDetails), StatusCodes.Status400BadRequest, Description = "Member ID must be positive, and CheckInTime is required.")]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status403Forbidden, Description = "The member's membership is not currently valid for attendance.")]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound, Description = "No member matches the supplied ID.")]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status409Conflict, Description = "The member already has an open attendance record.")]
     public async Task<ActionResult<AttendanceResponse>> Create(
         [FromBody] AttendanceCreateRequest request)
     {
@@ -135,10 +136,10 @@
 
     /// <summary>Update an existing attendance record.</summary>
     [HttpPut("{id:int}")]
-    [ProducesResponseType(typeof(AttendanceResponse), StatusCodes.Status200OK)]
-    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status400BadRequest)]
-    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
-    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status409Conflict)]
+    [ProducesResponseType(typeof(AttendanceResponse), StatusCodes.Status200OK, Description = "Attendance times updated. The response includes CheckInTime and CheckOutTime.")]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status400BadRequest, Description = "A check-out time is required and must be later than check-in.")]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound, Description = "No attendance record matches the supplied ID.")]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status409Conflict, Description = "The attendance record is already closed or no active check-in can be updated.")]
     public async Task<ActionResult<AttendanceResponse>> Update(
         int id,
         [FromBody] AttendanceUpdateRequest request)
