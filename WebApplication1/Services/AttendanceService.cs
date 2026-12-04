@@ -7,6 +7,8 @@ namespace GymManagementSystem.Services;
 
 public class AttendanceService : IAttendanceService
 {
+    private static readonly long PostgresEpochTicks = new DateTime(2000, 1, 1).Ticks;
+
     private readonly IAttendanceRepository _repo;
     private readonly IMemberRepository _members;
     private readonly TimeProvider _clock;
@@ -52,7 +54,12 @@ public class AttendanceService : IAttendanceService
     // Services/AttendanceService.cs  (add these inside the class)
     public async Task<AttendanceResponse> CreateAsync(AttendanceCreateRequest request)
     {
-        var now = CaptureUtcNow();
+        var now = _clock.GetUtcNow().UtcDateTime;
+        var checkIn = ToUtc(request.CheckInTime!.Value);
+
+        if (checkIn > now)
+            throw new InvalidAttendanceException("Check-in time cannot be in the future.");
+
         var memberId = request.MemberId!.Value;
 
         var member = await _members.GetByIdAsync(memberId)
@@ -69,7 +76,7 @@ public class AttendanceService : IAttendanceService
         {
             MemberId = memberId,
             Member = member,
-            CheckInTime = ToUtc(request.CheckInTime!.Value)
+            CheckInTime = checkIn
         };
 
         try
@@ -90,8 +97,8 @@ public class AttendanceService : IAttendanceService
         var checkIn = request.CheckInTime is { } ci ? ToUtc(ci) : attendance.CheckInTime;
         var checkOut = ToUtc(request.CheckOutTime!.Value);
 
-        if (checkOut <= checkIn)
-            throw new InvalidAttendanceException("Invalid attendance time.");
+        if (ToPostgresTimestamp(checkOut) <= ToPostgresTimestamp(checkIn))
+            throw new InvalidAttendanceException("Check-out time must be later than check-in at microsecond precision.");
 
         if (attendance.CheckOutTime is not null
             || !await _repo.UpdateTimesAsync(id, checkIn, checkOut))
@@ -100,6 +107,18 @@ public class AttendanceService : IAttendanceService
         attendance.CheckInTime = checkIn;
         attendance.CheckOutTime = checkOut;
         return ToResponse(attendance);
+    }
+
+    private static long ToPostgresTimestamp(DateTime utc)
+    {
+        // Npgsql sends the DateTime limits as infinity and truncates finite
+        // timestamps to whole microseconds relative to the PostgreSQL epoch.
+        if (utc == DateTime.MinValue)
+            return long.MinValue;
+        if (utc == DateTime.MaxValue)
+            return long.MaxValue;
+
+        return (utc.Ticks - PostgresEpochTicks) / TimeSpan.TicksPerMicrosecond;
     }
 
     // Npgsql (timestamptz) only accepts UTC DateTimes.
