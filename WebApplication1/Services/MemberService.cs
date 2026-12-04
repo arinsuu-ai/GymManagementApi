@@ -54,6 +54,10 @@ public class MemberService : IMemberService
         {
             throw EmailTaken(email);
         }
+        catch (DbUpdateException ex) when (IsForeignKeyViolation(ex))            // plan deleted meanwhile
+        {
+            throw PlanMissing(plan.Id);
+        }
     }
 
     // API-M4  (FR-23, FR-26, FR-27, FR-28)
@@ -87,6 +91,10 @@ public class MemberService : IMemberService
         {
             throw EmailTaken(email);
         }
+        catch (DbUpdateException ex) when (IsForeignKeyViolation(ex))
+        {
+            throw PlanMissing(plan.Id);
+        }
     }
 
     // API-M5  (FR-24, FR-29)
@@ -103,7 +111,7 @@ public class MemberService : IMemberService
         {
             await _repo.DeleteAsync(member);
         }
-        catch (DbUpdateException)
+        catch (DbUpdateException ex) when (IsForeignKeyViolation(ex))
         {
             // e.g. the member still has attendance records
             throw new ConflictException(
@@ -114,8 +122,10 @@ public class MemberService : IMemberService
     // ---------- helpers ----------
 
     private async Task<MembershipPlan> GetPlanOrThrowAsync(int planId) =>
-        await _repo.GetMembershipPlanAsync(planId)
-            ?? throw new NotFoundException($"Membership plan with id {planId} does not exist.");
+        await _repo.GetMembershipPlanAsync(planId) ?? throw PlanMissing(planId);   // FR-28 -> 404 (TC-M05)
+
+    private static NotFoundException PlanMissing(int planId) =>
+        new($"Membership plan with id {planId} does not exist.");
 
     private static string NormalizeEmail(string email) => email.Trim().ToLowerInvariant();
 
@@ -126,6 +136,9 @@ public class MemberService : IMemberService
 
     private static bool IsUniqueViolation(DbUpdateException ex) =>
         ex.InnerException is PostgresException { SqlState: PostgresErrorCodes.UniqueViolation };
+
+    private static bool IsForeignKeyViolation(DbUpdateException ex) =>
+        ex.InnerException is PostgresException { SqlState: PostgresErrorCodes.ForeignKeyViolation };
 
     private static MemberResponse ToResponse(Member m) => new()
     {
